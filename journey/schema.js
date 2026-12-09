@@ -40,6 +40,20 @@ export function minute(value) {
   return integer(value,0,10080,'业务时刻');
 }
 
+export function bizDate(value) {
+  requireCargo(typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value),'INPUT','业务日期应为 YYYY-MM-DD');
+  const [year,month,day]=value.split('-').map(Number);
+  const parsed=new Date(Date.UTC(year,month-1,day));
+  requireCargo(parsed.getUTCFullYear()===year && parsed.getUTCMonth()===month-1 &&
+    parsed.getUTCDate()===day,'INPUT','业务日期不是有效日历日期');
+  return value;
+}
+
+export function optionalCode(value,name) {
+  if (value===undefined || value===null || value==='') return null;
+  return code(value,name);
+}
+
 export function proof(value) {
   return createHash('sha256').update(JSON.stringify(value)).digest('hex');
 }
@@ -64,10 +78,12 @@ function selection(row) {
 }
 
 export function draftOf(input) {
-  fields(input,['station','at','lines'],'交接草稿');
+  fields(input,['station','at','lines','shift','bizDate'],'交接草稿');
   requireCargo(Array.isArray(input.lines) && input.lines.length>=1 &&
     input.lines.length<=16,'INPUT','交接草稿应包含一至十六项');
-  return {station:code(input.station,'站点'),at:minute(input.at),lines:input.lines.map(selection)};
+  return {station:code(input.station,'站点'),at:minute(input.at),
+    shift:optionalCode(input.shift,'班段编号'),bizDate:input.bizDate===undefined||input.bizDate===null?null:bizDate(input.bizDate),
+    lines:input.lines.map(selection)};
 }
 
 export function commitOf(input) {

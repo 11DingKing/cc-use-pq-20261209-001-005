@@ -1,4 +1,5 @@
 import {CargoError,draftOf,proof,requireCargo} from './schema.js';
+import {attributionFor} from './shifts.js';
 
 export function initialCargo(spec) {
   return new Map([...spec.shipments].map(([id,row])=>[id,{
@@ -61,9 +62,11 @@ function assessOne(spec,current,work,line,seen) {
   };
 }
 
-export function inspectDraft(spec,current,input) {
+export function inspectDraft(spec,current,input,catalog) {
   const draft=draftOf(input);
   requireCargo(spec.stations.has(draft.station),'STATION','站点不存在',404);
+  const shifts=catalog ?? spec.shifts ?? new Map();
+  const attribution=attributionFor(shifts,spec.stations,draft);
   const seen=new Set();
   const events=[];
   const failures=[];
@@ -76,6 +79,8 @@ export function inspectDraft(spec,current,input) {
         ...(error.detail ? {detail:error.detail}: {})});
     }
   }
-  const ready=failures.length===0;
-  return {draft,events,failures,ready,proof:ready ? proof({station:draft.station,events}):null};
+  const shiftIssue=attribution.issue;
+  const ready=failures.length===0 && !shiftIssue;
+  return {draft,events,failures,ready,attribution,shiftIssue,
+    proof:ready ? proof({station:draft.station,events}):null};
 }

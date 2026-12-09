@@ -1,6 +1,7 @@
 import {kindLabel,phaseLabel} from './labels.js';
-import {code,integer,kinds,phases,requireCargo} from './schema.js';
+import {bizDate as bizDateValue,code,integer,kinds,phases,requireCargo} from './schema.js';
 import {effectiveLeg} from './handoff.js';
+import {catalogList} from './shifts.js';
 
 function counters() {
   return {waiting:0,airborne:0,arrived:0,held:0,finished:0};
@@ -8,7 +9,8 @@ function counters() {
 
 export function options(spec) {
   return {stations:[...spec.stations.values()],kinds:kinds.map(id=>({id,label:kindLabel[id]})),
-    phases:phases.map(id=>({id,label:phaseLabel[id]}))};
+    phases:phases.map(id=>({id,label:phaseLabel[id]})),
+    shifts:catalogList(spec.shifts ?? new Map())};
 }
 
 export function summarize(spec,state) {
@@ -55,15 +57,29 @@ export function cargoDetail(spec,state,id) {
     const selected=report.events.find(event=>event.id===row.id);
     if (!selected) continue;
     const {before,after,...facts}=selected;
-    editions.push({number:report.number,...facts,was:before.phase,now:after.phase,revision:after.revision});
+    editions.push({number:report.number,...facts,was:before.phase,now:after.phase,revision:after.revision,
+      shift:report.shift ?? null,shiftLabel:report.shiftLabel ?? null,
+      bizDate:report.bizDate ?? null,localTime:report.localTime ?? null});
   }
   return {shipment,position:row,trail:editions,globalRevision:state.revision,
     legs:shipment.legs.map(key=>spec.legs.get(key))};
 }
 
-export function journal(spec,state,station,limit) {
+export function journal(spec,state,station,limit,filter={}) {
   requireCargo(!station || spec.stations.has(station),'STATION','站点不存在',404);
   integer(limit,1,100,'凭证件数');
-  return [...state.editions.values()].reverse().filter(report=>!station || report.station===station).slice(0,limit)
-    .map(({number,revision,station,at,events})=>({number,revision,station,at,count:events.length}));
+  const shift=filter.shift ?? '';
+  const bizDate=filter.bizDate ?? '';
+  if (shift) code(shift,'班段编号');
+  if (bizDate) bizDateValue(bizDate);
+  return [...state.editions.values()].reverse()
+    .filter(report=>!station || report.station===station)
+    .filter(report=>!shift || report.shift===shift)
+    .filter(report=>!bizDate || report.bizDate===bizDate)
+    .slice(0,limit)
+    .map(({number,revision,station,at,events,shift:reportShift,shiftLabel,bizDate:reportDate,localTime})=>({
+      number,revision,station,at,count:events.length,
+      shift:reportShift ?? null,shiftLabel:shiftLabel ?? null,
+      bizDate:reportDate ?? null,localTime:localTime ?? null,
+    }));
 }

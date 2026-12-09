@@ -10,7 +10,10 @@ export function receiptCsv(report,spec) {
   const station=spec.stations.get(report.station);
   const rows=[
     ['交接凭证',report.number,'登记序号',report.revision],
-    ['经手站点',station.label,'实际办理时间',minuteText(report.at)],
+    ['经手站点',station.label,'站点时差(分钟)',station.offset],
+    ['UTC 实际时刻',minuteText(report.at),'业务分钟',report.at],
+    ['办理地当地日期',report.bizDate ?? '—','当地时刻',report.localTime ?? '—'],
+    ['当班班段',report.shiftLabel ?? '未登记班段','班段编号',report.shift ?? '—'],
     [],
     ['货单','标签','动作','航段','原因','原阶段','当前阶段','责任方','货态版本'],
   ];

@@ -86,15 +86,22 @@ export async function launch(directory,{port=0,extra=0,filename,writer,delay}={}
       json(response,200,ledger.queue(query));
     } else if (path==='/api/options') {
       json(response,200,options(spec));
+    } else if (path==='/api/shifts') {
+      json(response,200,ledger.shifts(url.searchParams.get('station') ?? ''));
     } else if (path.startsWith('/api/cargo/')) {
       json(response,200,ledger.cargo(path.slice('/api/cargo/'.length)));
     } else if (path==='/api/balance') {
       json(response,200,ledger.balance({
         station:url.searchParams.get('station'),first:Number(url.searchParams.get('first') ?? 0),
         last:Number(url.searchParams.get('last') ?? 1440),limit:Number(url.searchParams.get('limit') ?? 80),
+        bizDate:url.searchParams.get('bizDate') ?? '',
       }));
     } else if (path==='/api/custody') {
-      json(response,200,ledger.journal(url.searchParams.get('station') ?? '',Number(url.searchParams.get('limit') ?? 20)));
+      json(response,200,ledger.journal(url.searchParams.get('station') ?? '',
+        Number(url.searchParams.get('limit') ?? 20),{
+          shift:url.searchParams.get('shift') ?? '',
+          bizDate:url.searchParams.get('bizDate') ?? '',
+        }));
     } else if (path.startsWith('/api/custody/')) {
       const number=path.slice('/api/custody/'.length);
       if (number.endsWith('.csv')) {
@@ -117,6 +124,8 @@ export async function launch(directory,{port=0,extra=0,filename,writer,delay}={}
       if (request.method==='GET') await get(request,response,url);
       else if (request.method==='POST' && url.pathname==='/api/preview') {
         json(response,200,ledger.preview(await receive(request)));
+      } else if (request.method==='POST' && url.pathname==='/api/shifts') {
+        json(response,200,ledger.recordShift(await receive(request)));
       } else if (request.method==='POST' && url.pathname==='/api/confirm') {
         const receipt=await ledger.commit(await receive(request));
         json(response,receipt.repeated?200:201,receipt);

@@ -1,0 +1,80 @@
+{
+  "mode": "split",
+  "entry": "overview-8d2906ae.js",
+  "css": "cargo-f81db23092effd85.css",
+  "initial": [
+    "overview-8d2906ae.js"
+  ],
+  "initialGzip": 2669,
+  "totalGzip": 13947,
+  "assets": {
+    "cargo-f81db23092effd85.css": {
+      "type": "text/css; charset=utf-8",
+      "bytes": 3848,
+      "gzip": 1479,
+      "br": 1243,
+      "sha256": "f81db23092effd85d0822c90bd00b0de91733f9a1ba8a0e70aad5e4f10317129"
+    },
+    "overview-8d2906ae.js": {
+      "type": "text/javascript; charset=utf-8",
+      "bytes": 6779,
+      "gzip": 2669,
+      "br": 2250,
+      "sha256": "c0f9fd4cba0b9cf71a19f271efb28d0ba41b319007e10e0bb4fb502b5b308cc8",
+      "imports": [],
+      "dynamic": [
+        "scans-0b4feb56.js",
+        "evidence-311f66b6.js"
+      ],
+      "modules": [
+        "dom.js",
+        "labels.js",
+        "overview.js"
+      ]
+    },
+    "scans-0b4feb56.js": {
+      "type": "text/javascript; charset=utf-8",
+      "bytes": 13426,
+      "gzip": 4734,
+      "br": 3969,
+      "sha256": "20535c8a65e60f68a58b61a2b885ed7f3ae5272f449f8aab67027404efcadc9a",
+      "imports": [
+        "overview-8d2906ae.js",
+        "clock-c09fea79.js"
+      ],
+      "dynamic": [],
+      "modules": [
+        "pending.js",
+        "scans.js"
+      ]
+    },
+    "evidence-311f66b6.js": {
+      "type": "text/javascript; charset=utf-8",
+      "bytes": 10923,
+      "gzip": 3838,
+      "br": 3181,
+      "sha256": "b0718588221d5da923cb17806cc3b979cb50985e3ce39c25824ebbca1d581f9a",
+      "imports": [
+        "overview-8d2906ae.js",
+        "clock-c09fea79.js"
+      ],
+      "dynamic": [],
+      "modules": [
+        "evidence.js"
+      ]
+    },
+    "clock-c09fea79.js": {
+      "type": "text/javascript; charset=utf-8",
+      "bytes": 7179,
+      "gzip": 2706,
+      "br": 2238,
+      "sha256": "7a250bf08e3a2d0e0b532ae6709d30fc36727b57619694686ef80ffc7baf413d",
+      "imports": [],
+      "dynamic": [],
+      "modules": [
+        "clock.js"
+      ]
+    }
+  },
+  "id": "93061d78c2026bdb7ff38a5290796ef1ca1a031f75cb0a1d82543c0e2cbcb872"
+}

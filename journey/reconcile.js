@@ -1,5 +1,6 @@
 import {integer,minute,requireCargo} from './schema.js';
 import {effectiveLeg} from './handoff.js';
+import {bizDayRange} from './clock.js';
 
 function tally(map,key,quantity) {
   const found=map.get(key) ?? {id:key,tickets:0,pieces:0};
@@ -12,10 +13,20 @@ function order(map) {
   return [...map.values()].sort((a,b)=>a.id.localeCompare(b.id));
 }
 
-export function stationBalance(spec,state,{station,first,last,limit=80}) {
+export function stationBalance(spec,state,input) {
+  const {station,limit=80,bizDate=''} = input;
   requireCargo(spec.stations.has(station),'STATION','未登记的站点',404);
-  minute(first);
-  integer(last,first,10080,'截止分钟');
+  let first=input.first;
+  let last=input.last;
+  let dayRange=null;
+  if (bizDate) {
+    dayRange=bizDayRange(spec.stations.get(station),bizDate);
+    first=dayRange.first;
+    last=dayRange.last;
+  } else {
+    minute(first);
+    integer(last,first,10080,'截止分钟');
+  }
   integer(limit,1,200,'站点明细上限');
   const moves=new Map();
   const records=[];
@@ -46,7 +57,7 @@ export function stationBalance(spec,state,{station,first,last,limit=80}) {
   records.sort((a,b)=>b.at-a.at || b.number.localeCompare(a.number,undefined,{numeric:true}));
   held.sort((a,b)=>a.since-b.since || a.id.localeCompare(b.id));
   return {
-    station,first,last,revision:state.revision,
+    station,first,last,bizDate:bizDate||null,dayRange,revision:state.revision,
     current:order(current),overdue:order(overdue),activity:order(moves),
     receiptCount:records.length,receipts:records.slice(0,limit),
     heldCount:held.length,held:held.slice(0,limit),

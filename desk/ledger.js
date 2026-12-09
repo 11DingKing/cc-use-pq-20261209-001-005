@@ -3,6 +3,7 @@ import {initialCargo,inspectDraft} from '../journey/handoff.js';
 import {cargoDetail,journal,queue,summarize} from '../journey/board.js';
 import {stationBalance} from '../journey/reconcile.js';
 import {receiptCsv} from '../journey/receipt.js';
+import {catalogList,recordSegment} from '../journey/shifts.js';
 import {archive} from './persistence.js';
 
 function blank(spec) {
@@ -10,8 +11,12 @@ function blank(spec) {
 }
 
 function accepted(state,request,view) {
+  const attribution=view.attribution ?? {};
   return {number:'handoff-'+(state.revision+1),requestId:request.requestId,
-    revision:state.revision+1,station:request.draft.station,at:request.draft.at,events:view.events};
+    revision:state.revision+1,station:request.draft.station,at:request.draft.at,events:view.events,
+    shift:attribution.shift ?? null,shiftLabel:attribution.shiftLabel ?? null,
+    bizDate:attribution.bizDate ?? null,localTime:attribution.local?.time ?? null,
+    localText:attribution.local?.text ?? null};
 }
 
 function promote(before,request,report) {
@@ -22,11 +27,11 @@ function promote(before,request,report) {
   return {rows,editions,requests,revision:report.revision};
 }
 
-function replay(spec,records) {
+function replay(spec,records,catalog) {
   let state=blank(spec);
   for (const item of records) {
     const commit=commitOf(item.request);
-    const view=inspectDraft(spec,state.rows,commit.draft);
+    const view=inspectDraft(spec,state.rows,commit.draft,catalog);
     const expected=accepted(state,commit,view);
     requireCargo(!state.requests.has(commit.requestId) && view.ready && view.proof===commit.proof &&
       proof(expected)===proof(item.report),'ARCHIVE','交接历史不能按原货态重放',500);
@@ -38,9 +43,10 @@ function replay(spec,records) {
 export async function custody(spec,options={}) {
   const archiveFile=await archive(options.filename,spec.digest,options.writer);
   let entries=archiveFile.entries;
+  const catalog=new Map(spec.shifts ?? []);
   let state;
   try {
-    state=replay(spec,entries);
+    state=replay(spec,entries,catalog);
   } catch (error) {
     if (error.code==='ARCHIVE') throw error;
     throw new CargoError('ARCHIVE','交接记录格式与已登记规则不符',500);
@@ -61,8 +67,8 @@ export async function custody(spec,options={}) {
         requireCargo(prior.key===proof(request),'REQUEST_USED','确认编号与原请求内容不同',409);
         return {...structuredClone(get(prior.number)),repeated:true};
       }
-      const view=inspectDraft(spec,state.rows,request.draft);
-      requireCargo(view.ready && view.proof===request.proof,'DRAFT_CHANGED','货态或交接资格发生变化，请重新核对',
+      const view=inspectDraft(spec,state.rows,request.draft,catalog);
+      requireCargo(view.ready && view.proof===request.proof,'DRAFT_CHANGED','货态、班段或交接资格发生变化，请重新核对',
         409,view);
       const report=accepted(state,request,view);
       const next=[...entries,{request,report}];
@@ -78,7 +84,7 @@ export async function custody(spec,options={}) {
   return {
     commit,
     preview(input) {
-      return structuredClone(inspectDraft(spec,state.rows,input));
+      return structuredClone(inspectDraft(spec,state.rows,input,catalog));
     },
     state() {
       return summarize(spec,state);
@@ -92,8 +98,15 @@ export async function custody(spec,options={}) {
     balance(input) {
       return stationBalance(spec,state,input);
     },
-    journal(station,limit) {
-      return journal(spec,state,station,limit);
+    journal(station,limit,filter) {
+      return journal(spec,state,station,limit,filter);
+    },
+    shifts(station='') {
+      return {station:station || null,shifts:catalogList(catalog,station)};
+    },
+    recordShift(input) {
+      const segment=recordSegment(catalog,spec.stations,input);
+      return {recorded:segment.id,shift:segment,shifts:catalogList(catalog)};
     },
     receipt(number) {
       return structuredClone(get(number));

@@ -1,5 +1,22 @@
 import {network} from './network.js';
 import {integer} from './schema.js';
+import {createCatalog} from './shifts.js';
+
+// 各货站按当地时间人工登记的班段（分钟-of-day，跨午夜用 start>end 表示）。
+// 郑州临界取当地 09:00 = UTC 业务分钟 60，正好落在 west-21 装机窗口（30–160）内；
+// 卢森堡临界取当地 11:00 = UTC 600，落在 west-21 接收窗口（570–635）内；
+// 同一 UTC 分钟 960（16:00）郑州已是次日 00:00，卢森堡仍是当日 17:00。
+const shiftSeed=[
+  {id:'cgo-night',station:'cgo',label:'郑州夜班',start:0,end:540},
+  {id:'cgo-day',station:'cgo',label:'郑州白班',start:540,end:1080},
+  {id:'cgo-evening',station:'cgo',label:'郑州晚班',start:1080,end:0},
+  {id:'lux-morning',station:'lux',label:'卢森堡早班',start:0,end:660},
+  {id:'lux-day',station:'lux',label:'卢森堡中班',start:660,end:1020},
+  {id:'lux-evening',station:'lux',label:'卢森堡晚班',start:1020,end:0},
+  {id:'bud-morning',station:'bud',label:'布达佩斯早班',start:0,end:900},
+  {id:'bud-afternoon',station:'bud',label:'布达佩斯中班',start:900,end:1200},
+  {id:'bud-night',station:'bud',label:'布达佩斯夜班',start:1200,end:0},
+];
 
 export function demoNetwork(extra=0) {
   integer(extra,0,200,'演示扩展货单数量');
@@ -31,5 +48,7 @@ export function demoNetwork(extra=0) {
       kind:'standard',pieces:1+index%12,legs:index%4 ? ['west-21'] : ['return-18'],ref:'fixture-ref-'+index,
     });
   }
-  return network({stations,legs,cargo});
+  const spec=network({stations,legs,cargo});
+  spec.shifts=createCatalog(spec.stations,shiftSeed);
+  return spec;
 }

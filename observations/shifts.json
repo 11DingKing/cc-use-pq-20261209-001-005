@@ -1,0 +1,1315 @@
+{
+  "generatedAt": "2026-12-09T03:02:55.797Z",
+  "requirement": "郑州/欧洲站点当地班段与业务日期 · 固定 Chromium 接班临界前后对照",
+  "chromium": "/ms-playwright/chromium-1194/chrome-linux/chrome",
+  "reports": [
+    {
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "chromium": "/ms-playwright/chromium-1194/chrome-linux/chrome",
+      "release": "93061d78c2026bdb7ff38a5290796ef1ca1a031f75cb0a1d82543c0e2cbcb872",
+      "boundary": {
+        "station": "cgo",
+        "at": 60,
+        "utc": "第1日 01:00 UTC",
+        "local": {
+          "date": "2026-12-09",
+          "time": "09:00"
+        },
+        "from": "cgo-night 郑州夜班",
+        "to": "cgo-day 郑州白班"
+      },
+      "handoverVisibility": {
+        "markDeltaMs": 87.8,
+        "nodeClickToVisibleMs": 87,
+        "queueResource": {
+          "durationMs": 26.8,
+          "transferBytes": 851,
+          "encodedBytes": 551,
+          "decodedBytes": 551
+        },
+        "rows": [
+          {
+            "id": "lot-003",
+            "phase": "waiting",
+            "barcode": "C10003"
+          },
+          {
+            "id": "lot-005",
+            "phase": "waiting",
+            "barcode": "C10005"
+          },
+          {
+            "id": "lot-006",
+            "phase": "waiting",
+            "barcode": "C10006"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "原班临界前提示当地时刻与交接",
+          "ok": true,
+          "detail": "办理地 2026-12-09 08:59（2026-12-09） · 负责班段 郑州夜班 · 将于 09:00 交接给「郑州白班」（业务分钟 60）"
+        },
+        {
+          "name": "原班预览归属郑州夜班/业务日期",
+          "ok": true,
+          "detail": {
+            "shift": "cgo-night",
+            "local": "2026-12-09 08:59",
+            "next": {
+              "at": 60,
+              "date": "2026-12-09",
+              "time": "09:00",
+              "text": "2026-12-09 09:00",
+              "label": "郑州白班",
+              "id": "cgo-day"
+            }
+          }
+        },
+        {
+          "name": "原班凭证显示原班归属",
+          "ok": true,
+          "detail": "交接已保存 · handoff-1当班班段 郑州夜班 · 业务日期 2026-12-09 · 办理地当地 2026-12-09 08:59 · UTC 第1日 00:59 UTC标签动作业务结果航段C10001装机交运待装机 → 已交运west-21C10002装机交运待装机 → 已交运west-21下载凭证"
+        },
+        {
+          "name": "原班下载 handoff-1 CSV 含双重时刻与班段",
+          "ok": true,
+          "detail": {
+            "filename": "handoff-1.csv",
+            "bytes": 563
+          }
+        },
+        {
+          "name": "下一班 cgo 队列看到原班核对过但未受理的 C10003，且已受理票已转出",
+          "ok": true,
+          "detail": [
+            {
+              "id": "lot-003",
+              "phase": "waiting",
+              "barcode": "C10003"
+            },
+            {
+              "id": "lot-005",
+              "phase": "waiting",
+              "barcode": "C10005"
+            },
+            {
+              "id": "lot-006",
+              "phase": "waiting",
+              "barcode": "C10006"
+            }
+          ]
+        },
+        {
+          "name": "下一班历史列表显示原班归属",
+          "ok": true,
+          "detail": "handoff-1 · 2 票 · 郑州夜班 2026-12-09 08:59"
+        },
+        {
+          "name": "下一班凭证明细可对到同一时刻并保留当地日期",
+          "ok": true,
+          "detail": "handoff-1负责班段 郑州夜班 · 业务日期 2026-12-09 · 办理地当地 2026-12-09 08:59 · UTC 第1日 00:59 UTC标签动作结束阶段责任方C10001装机交运已交运west-21C10002装机交运已交运west-21下载凭证 CSV"
+        },
+        {
+          "name": "下一班下载的历史 CSV 与原班内容一致（原归属可找回）",
+          "ok": true,
+          "detail": {
+            "filename": "handoff-1.csv",
+            "bytes": 563,
+            "identical": true
+          }
+        },
+        {
+          "name": "Chromium 内按站点登记人工班段并刷新筛选目录",
+          "ok": true,
+          "detail": {
+            "recorded": "cgo-day",
+            "count": 9,
+            "option": "郑州货站 · 郑州白班（人工复核） 09:00–18:00"
+          }
+        },
+        {
+          "name": "下一班工作台自动定位郑州白班 09:01",
+          "ok": true,
+          "detail": "办理地 2026-12-09 09:01（2026-12-09） · 负责班段 郑州白班（人工复核） · 将于 18:00 交接给「郑州晚班」（业务分钟 600）"
+        },
+        {
+          "name": "下一班预览归属 cgo-day",
+          "ok": true,
+          "detail": {
+            "shift": "cgo-day",
+            "local": "2026-12-09 09:01"
+          }
+        },
+        {
+          "name": "下一班确认凭证归属郑州白班",
+          "ok": true,
+          "detail": "交接已保存 · handoff-2当班班段 郑州白班（人工复核） · 业务日期 2026-12-09 · 办理地当地 2026-12-09 09:01 · UTC 第1日 01:01 UTC标签动作业务结果航段C10006装机交运待装机 → 已交运west-21下载凭证"
+        },
+        {
+          "name": "原班终端恢复已核对旧草稿（C10003）",
+          "ok": true,
+          "detail": "标签动作操作C10003装机交运移除"
+        },
+        {
+          "name": "临界后旧草稿得到 SHIFT_HANDOVER 指引",
+          "ok": true,
+          "detail": {
+            "code": "SHIFT_HANDOVER",
+            "message": "草稿登记的「郑州夜班」已超出负责时间；2026-12-09 09:01 起由「郑州白班（人工复核）」负责（接班临界 09:00 当地 / 业务分钟 60）。请把本组货件交给「郑州白班（人工复核）」按业务日期 2026-12-09 继续核对。",
+            "card": "跨班核对：需要交给当前负责班段草稿登记的「郑州夜班」已超出负责时间；2026-12-09 09:01 起由「郑州白班（人工复核）」负责（接班临界 09:00 当地 / 业务分钟 60）。请把本组货件交给「郑州白班（人工复核）」按业务日期 2026-12-09 继续核对。交给「郑州白班」并重新核对草稿中的货件与动作保持不变，仅切换班段与业务日期。"
+          }
+        },
+        {
+          "name": "一键转交后草稿切换到新班并重新核对通过",
+          "ok": true,
+          "detail": {
+            "shift": "cgo-day",
+            "ready": true
+          }
+        },
+        {
+          "name": "转交后整组由新班受理并保留原货件行",
+          "ok": true,
+          "detail": "交接已保存 · handoff-3当班班段 郑州白班（人工复核） · 业务日期 2026-12-09 · 办理地当地 2026-12-09 09:01 · UTC 第1日 01:01 UTC标签动作业务结果航段C10003装机交运待装机 → 已交运west-21下载凭证"
+        },
+        {
+          "name": "同一业务分钟 960 的两地当地日期对账",
+          "ok": true,
+          "detail": {
+            "cgo": {
+              "hint": "办理地 2026-12-10 00:00（2026-12-10） · 负责班段 郑州夜班 · 将于 09:00 交接给「郑州白班」（业务分钟 1500）",
+              "date": "2026-12-10"
+            },
+            "lux": {
+              "hint": "办理地 2026-12-09 17:00（2026-12-09） · 负责班段 卢森堡晚班 · 将于 00:00 交接给「卢森堡早班」（业务分钟 1380）",
+              "date": "2026-12-09"
+            }
+          }
+        },
+        {
+          "name": "欧洲站中班装机归属 handoff-4",
+          "ok": true,
+          "detail": {
+            "number": "handoff-4",
+            "shift": "lux-day",
+            "local": "12:40"
+          }
+        },
+        {
+          "name": "跨午夜郑州接收归属次日夜班 handoff-5",
+          "ok": true,
+          "detail": {
+            "number": "handoff-5",
+            "shift": "cgo-night",
+            "bizDate": "2026-12-10",
+            "localTime": "07:20"
+          }
+        },
+        {
+          "name": "跨时区 CSV 同时保留 UTC 实际时刻与郑州当地日期",
+          "ok": true,
+          "detail": {
+            "bytes": 477
+          }
+        },
+        {
+          "name": "确认接口对跨班旧稿返回 409 DRAFT_CHANGED+SHIFT_HANDOVER",
+          "ok": true,
+          "detail": {
+            "status": 409,
+            "code": "DRAFT_CHANGED",
+            "issue": "SHIFT_HANDOVER"
+          }
+        },
+        {
+          "name": "历史与台账按班段/当地日期可找回原归属",
+          "ok": true,
+          "detail": {
+            "oldDay": [
+              "handoff-1"
+            ],
+            "nextDay": [
+              "handoff-5"
+            ],
+            "lux": [
+              "handoff-4"
+            ],
+            "balanceReceipts": 3,
+            "activity": [
+              {
+                "id": "load",
+                "tickets": 4,
+                "pieces": 19
+              }
+            ],
+            "shiftCount": 9
+          }
+        }
+      ],
+      "downloads": [
+        {
+          "who": "original-shift",
+          "filename": "handoff-1.csv",
+          "bytes": 563
+        },
+        {
+          "who": "next-shift",
+          "filename": "handoff-1.csv",
+          "bytes": 563
+        }
+      ],
+      "transfers": {
+        "originalPageApi": [
+          {
+            "path": "/api/options",
+            "at": 56.7,
+            "durationMs": 18.3,
+            "transferBytes": 1543,
+            "encodedBytes": 1243,
+            "decodedBytes": 1243
+          },
+          {
+            "path": "/api/queue",
+            "at": 75.9,
+            "durationMs": 19.3,
+            "transferBytes": 1467,
+            "encodedBytes": 1167,
+            "decodedBytes": 1167
+          },
+          {
+            "path": "/api/preview",
+            "at": 354.6,
+            "durationMs": 28.4,
+            "transferBytes": 2014,
+            "encodedBytes": 1714,
+            "decodedBytes": 1714
+          },
+          {
+            "path": "/api/confirm",
+            "at": 423.6,
+            "durationMs": 29,
+            "transferBytes": 1203,
+            "encodedBytes": 903,
+            "decodedBytes": 903
+          },
+          {
+            "path": "/api/queue",
+            "at": 454,
+            "durationMs": 24.1,
+            "transferBytes": 1469,
+            "encodedBytes": 1169,
+            "decodedBytes": 1169
+          },
+          {
+            "path": "/api/preview",
+            "at": 672.1,
+            "durationMs": 27.3,
+            "transferBytes": 1645,
+            "encodedBytes": 1345,
+            "decodedBytes": 1345
+          },
+          {
+            "path": "/api/preview",
+            "at": 1740,
+            "durationMs": 27.4,
+            "transferBytes": 3421,
+            "encodedBytes": 3121,
+            "decodedBytes": 3121
+          },
+          {
+            "path": "/api/preview",
+            "at": 1805,
+            "durationMs": 22.6,
+            "transferBytes": 1700,
+            "encodedBytes": 1400,
+            "decodedBytes": 1400
+          },
+          {
+            "path": "/api/confirm",
+            "at": 1855.7,
+            "durationMs": 26.1,
+            "transferBytes": 899,
+            "encodedBytes": 599,
+            "decodedBytes": 599
+          },
+          {
+            "path": "/api/queue",
+            "at": 1882.8,
+            "durationMs": 22.1,
+            "transferBytes": 1471,
+            "encodedBytes": 1171,
+            "decodedBytes": 1171
+          }
+        ],
+        "nextPageApi": [
+          {
+            "path": "/api/options",
+            "at": 61.2,
+            "durationMs": 18.9,
+            "transferBytes": 1543,
+            "encodedBytes": 1243,
+            "decodedBytes": 1243
+          },
+          {
+            "path": "/api/queue",
+            "at": 81,
+            "durationMs": 20.2,
+            "transferBytes": 1469,
+            "encodedBytes": 1169,
+            "decodedBytes": 1169
+          },
+          {
+            "path": "/api/queue",
+            "at": 192.4,
+            "durationMs": 26.8,
+            "transferBytes": 851,
+            "encodedBytes": 551,
+            "decodedBytes": 551
+          },
+          {
+            "path": "/api/custody",
+            "at": 309.5,
+            "durationMs": 18.5,
+            "transferBytes": 462,
+            "encodedBytes": 162,
+            "decodedBytes": 162
+          },
+          {
+            "path": "/api/custody/handoff-1",
+            "at": 375.6,
+            "durationMs": 19.7,
+            "transferBytes": 1186,
+            "encodedBytes": 886,
+            "decodedBytes": 886
+          },
+          {
+            "path": "/api/shifts",
+            "at": 508.4,
+            "durationMs": 19.4,
+            "transferBytes": 1205,
+            "encodedBytes": 905,
+            "decodedBytes": 905
+          },
+          {
+            "path": "/api/preview",
+            "at": 741.5,
+            "durationMs": 26.3,
+            "transferBytes": 1700,
+            "encodedBytes": 1400,
+            "decodedBytes": 1400
+          },
+          {
+            "path": "/api/confirm",
+            "at": 808.5,
+            "durationMs": 27.8,
+            "transferBytes": 899,
+            "encodedBytes": 599,
+            "decodedBytes": 599
+          },
+          {
+            "path": "/api/queue",
+            "at": 837.4,
+            "durationMs": 20.3,
+            "transferBytes": 697,
+            "encodedBytes": 397,
+            "decodedBytes": 397
+          }
+        ],
+        "serverTraffic": [
+          {
+            "path": "/api/options",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1243
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1167
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1714
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 903
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1169
+          },
+          {
+            "path": "/api/custody/handoff-1.csv",
+            "method": "GET",
+            "status": 200,
+            "bytes": 563
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1345
+          },
+          {
+            "path": "/api/options",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1243
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1169
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 551
+          },
+          {
+            "path": "/api/custody",
+            "method": "GET",
+            "status": 200,
+            "bytes": 162
+          },
+          {
+            "path": "/api/custody/handoff-1",
+            "method": "GET",
+            "status": 200,
+            "bytes": 886
+          },
+          {
+            "path": "/api/custody/handoff-1.csv",
+            "method": "GET",
+            "status": 200,
+            "bytes": 563
+          },
+          {
+            "path": "/api/shifts",
+            "method": "POST",
+            "status": 200,
+            "bytes": 905
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1400
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 599
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 397
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 3121
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1400
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 599
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1171
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1367
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 573
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1385
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 578
+          },
+          {
+            "path": "/api/custody/handoff-5.csv",
+            "method": "GET",
+            "status": 200,
+            "bytes": 480
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 3121
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 409,
+            "bytes": 3228
+          },
+          {
+            "path": "/api/custody",
+            "method": "GET",
+            "status": 200,
+            "bytes": 162
+          },
+          {
+            "path": "/api/custody",
+            "method": "GET",
+            "status": 200,
+            "bytes": 164
+          },
+          {
+            "path": "/api/custody",
+            "method": "GET",
+            "status": 200,
+            "bytes": 164
+          },
+          {
+            "path": "/api/balance",
+            "method": "GET",
+            "status": 200,
+            "bytes": 547
+          },
+          {
+            "path": "/api/shifts",
+            "method": "GET",
+            "status": 200,
+            "bytes": 794
+          }
+        ]
+      },
+      "marks": {
+        "original": {
+          "work-request": 1957.8000000044703,
+          "work-ready": 1970.3000000044703,
+          "preview-request": 1804.7000000029802,
+          "preview-ready": 1829,
+          "confirm-request": 1855.5,
+          "confirm-ready": 1905.5,
+          "records-request": null,
+          "log-data-ready": null
+        },
+        "next": {
+          "work-request": 591.3000000044703,
+          "work-ready": 620.2000000029802,
+          "preview-request": 741.3000000044703,
+          "preview-ready": 768.8000000044703,
+          "confirm-request": 808.2000000029802,
+          "confirm-ready": 858.3000000044703,
+          "records-request": 258,
+          "log-data-ready": 328.70000000298023
+        }
+      },
+      "pageErrors": {
+        "original": [],
+        "next": []
+      },
+      "result": {
+        "receipts": [
+          "handoff-1",
+          "handoff-2",
+          "handoff-3",
+          "handoff-4",
+          "handoff-5"
+        ],
+        "staleConfirmRejected": "DRAFT_CHANGED",
+        "crossTimezone": true
+      }
+    },
+    {
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "chromium": "/ms-playwright/chromium-1194/chrome-linux/chrome",
+      "release": "1ac32e343c840ae29d9c405d375f372029b3d4b86597dfdf8817b9b92185aff7",
+      "boundary": {
+        "station": "cgo",
+        "at": 60,
+        "utc": "第1日 01:00 UTC",
+        "local": {
+          "date": "2026-12-09",
+          "time": "09:00"
+        },
+        "from": "cgo-night 郑州夜班",
+        "to": "cgo-day 郑州白班"
+      },
+      "handoverVisibility": {
+        "markDeltaMs": 62.3,
+        "nodeClickToVisibleMs": 62,
+        "queueResource": {
+          "durationMs": 17.8,
+          "transferBytes": 851,
+          "encodedBytes": 551,
+          "decodedBytes": 551
+        },
+        "rows": [
+          {
+            "id": "lot-003",
+            "phase": "waiting",
+            "barcode": "C10003"
+          },
+          {
+            "id": "lot-005",
+            "phase": "waiting",
+            "barcode": "C10005"
+          },
+          {
+            "id": "lot-006",
+            "phase": "waiting",
+            "barcode": "C10006"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "原班临界前提示当地时刻与交接",
+          "ok": true,
+          "detail": "办理地 2026-12-09 08:59（2026-12-09） · 负责班段 郑州夜班 · 将于 09:00 交接给「郑州白班」（业务分钟 60）"
+        },
+        {
+          "name": "原班预览归属郑州夜班/业务日期",
+          "ok": true,
+          "detail": {
+            "shift": "cgo-night",
+            "local": "2026-12-09 08:59",
+            "next": {
+              "at": 60,
+              "date": "2026-12-09",
+              "time": "09:00",
+              "text": "2026-12-09 09:00",
+              "label": "郑州白班",
+              "id": "cgo-day"
+            }
+          }
+        },
+        {
+          "name": "原班凭证显示原班归属",
+          "ok": true,
+          "detail": "交接已保存 · handoff-1当班班段 郑州夜班 · 业务日期 2026-12-09 · 办理地当地 2026-12-09 08:59 · UTC 第1日 00:59 UTC标签动作业务结果航段C10001装机交运待装机 → 已交运west-21C10002装机交运待装机 → 已交运west-21下载凭证"
+        },
+        {
+          "name": "原班下载 handoff-1 CSV 含双重时刻与班段",
+          "ok": true,
+          "detail": {
+            "filename": "handoff-1.csv",
+            "bytes": 563
+          }
+        },
+        {
+          "name": "下一班 cgo 队列看到原班核对过但未受理的 C10003，且已受理票已转出",
+          "ok": true,
+          "detail": [
+            {
+              "id": "lot-003",
+              "phase": "waiting",
+              "barcode": "C10003"
+            },
+            {
+              "id": "lot-005",
+              "phase": "waiting",
+              "barcode": "C10005"
+            },
+            {
+              "id": "lot-006",
+              "phase": "waiting",
+              "barcode": "C10006"
+            }
+          ]
+        },
+        {
+          "name": "下一班历史列表显示原班归属",
+          "ok": true,
+          "detail": "handoff-1 · 2 票 · 郑州夜班 2026-12-09 08:59"
+        },
+        {
+          "name": "下一班凭证明细可对到同一时刻并保留当地日期",
+          "ok": true,
+          "detail": "handoff-1负责班段 郑州夜班 · 业务日期 2026-12-09 · 办理地当地 2026-12-09 08:59 · UTC 第1日 00:59 UTC标签动作结束阶段责任方C10001装机交运已交运west-21C10002装机交运已交运west-21下载凭证 CSV"
+        },
+        {
+          "name": "下一班下载的历史 CSV 与原班内容一致（原归属可找回）",
+          "ok": true,
+          "detail": {
+            "filename": "handoff-1.csv",
+            "bytes": 563,
+            "identical": true
+          }
+        },
+        {
+          "name": "Chromium 内按站点登记人工班段并刷新筛选目录",
+          "ok": true,
+          "detail": {
+            "recorded": "cgo-day",
+            "count": 9,
+            "option": "郑州货站 · 郑州白班（人工复核） 09:00–18:00"
+          }
+        },
+        {
+          "name": "下一班工作台自动定位郑州白班 09:01",
+          "ok": true,
+          "detail": "办理地 2026-12-09 09:01（2026-12-09） · 负责班段 郑州白班（人工复核） · 将于 18:00 交接给「郑州晚班」（业务分钟 600）"
+        },
+        {
+          "name": "下一班预览归属 cgo-day",
+          "ok": true,
+          "detail": {
+            "shift": "cgo-day",
+            "local": "2026-12-09 09:01"
+          }
+        },
+        {
+          "name": "下一班确认凭证归属郑州白班",
+          "ok": true,
+          "detail": "交接已保存 · handoff-2当班班段 郑州白班（人工复核） · 业务日期 2026-12-09 · 办理地当地 2026-12-09 09:01 · UTC 第1日 01:01 UTC标签动作业务结果航段C10006装机交运待装机 → 已交运west-21下载凭证"
+        },
+        {
+          "name": "原班终端恢复已核对旧草稿（C10003）",
+          "ok": true,
+          "detail": "标签动作操作C10003装机交运移除"
+        },
+        {
+          "name": "临界后旧草稿得到 SHIFT_HANDOVER 指引",
+          "ok": true,
+          "detail": {
+            "code": "SHIFT_HANDOVER",
+            "message": "草稿登记的「郑州夜班」已超出负责时间；2026-12-09 09:01 起由「郑州白班（人工复核）」负责（接班临界 09:00 当地 / 业务分钟 60）。请把本组货件交给「郑州白班（人工复核）」按业务日期 2026-12-09 继续核对。",
+            "card": "跨班核对：需要交给当前负责班段草稿登记的「郑州夜班」已超出负责时间；2026-12-09 09:01 起由「郑州白班（人工复核）」负责（接班临界 09:00 当地 / 业务分钟 60）。请把本组货件交给「郑州白班（人工复核）」按业务日期 2026-12-09 继续核对。交给「郑州白班」并重新核对草稿中的货件与动作保持不变，仅切换班段与业务日期。"
+          }
+        },
+        {
+          "name": "一键转交后草稿切换到新班并重新核对通过",
+          "ok": true,
+          "detail": {
+            "shift": "cgo-day",
+            "ready": true
+          }
+        },
+        {
+          "name": "转交后整组由新班受理并保留原货件行",
+          "ok": true,
+          "detail": "交接已保存 · handoff-3当班班段 郑州白班（人工复核） · 业务日期 2026-12-09 · 办理地当地 2026-12-09 09:01 · UTC 第1日 01:01 UTC标签动作业务结果航段C10003装机交运待装机 → 已交运west-21下载凭证"
+        },
+        {
+          "name": "同一业务分钟 960 的两地当地日期对账",
+          "ok": true,
+          "detail": {
+            "cgo": {
+              "hint": "办理地 2026-12-10 00:00（2026-12-10） · 负责班段 郑州夜班 · 将于 09:00 交接给「郑州白班」（业务分钟 1500）",
+              "date": "2026-12-10"
+            },
+            "lux": {
+              "hint": "办理地 2026-12-09 17:00（2026-12-09） · 负责班段 卢森堡晚班 · 将于 00:00 交接给「卢森堡早班」（业务分钟 1380）",
+              "date": "2026-12-09"
+            }
+          }
+        },
+        {
+          "name": "欧洲站中班装机归属 handoff-4",
+          "ok": true,
+          "detail": {
+            "number": "handoff-4",
+            "shift": "lux-day",
+            "local": "12:40"
+          }
+        },
+        {
+          "name": "跨午夜郑州接收归属次日夜班 handoff-5",
+          "ok": true,
+          "detail": {
+            "number": "handoff-5",
+            "shift": "cgo-night",
+            "bizDate": "2026-12-10",
+            "localTime": "07:20"
+          }
+        },
+        {
+          "name": "跨时区 CSV 同时保留 UTC 实际时刻与郑州当地日期",
+          "ok": true,
+          "detail": {
+            "bytes": 477
+          }
+        },
+        {
+          "name": "确认接口对跨班旧稿返回 409 DRAFT_CHANGED+SHIFT_HANDOVER",
+          "ok": true,
+          "detail": {
+            "status": 409,
+            "code": "DRAFT_CHANGED",
+            "issue": "SHIFT_HANDOVER"
+          }
+        },
+        {
+          "name": "历史与台账按班段/当地日期可找回原归属",
+          "ok": true,
+          "detail": {
+            "oldDay": [
+              "handoff-1"
+            ],
+            "nextDay": [
+              "handoff-5"
+            ],
+            "lux": [
+              "handoff-4"
+            ],
+            "balanceReceipts": 3,
+            "activity": [
+              {
+                "id": "load",
+                "tickets": 4,
+                "pieces": 19
+              }
+            ],
+            "shiftCount": 9
+          }
+        }
+      ],
+      "downloads": [
+        {
+          "who": "original-shift",
+          "filename": "handoff-1.csv",
+          "bytes": 563
+        },
+        {
+          "who": "next-shift",
+          "filename": "handoff-1.csv",
+          "bytes": 563
+        }
+      ],
+      "transfers": {
+        "originalPageApi": [
+          {
+            "path": "/api/options",
+            "at": 70.5,
+            "durationMs": 18,
+            "transferBytes": 1543,
+            "encodedBytes": 1243,
+            "decodedBytes": 1243
+          },
+          {
+            "path": "/api/queue",
+            "at": 89.9,
+            "durationMs": 22.9,
+            "transferBytes": 1467,
+            "encodedBytes": 1167,
+            "decodedBytes": 1167
+          },
+          {
+            "path": "/api/preview",
+            "at": 324.4,
+            "durationMs": 30.1,
+            "transferBytes": 2014,
+            "encodedBytes": 1714,
+            "decodedBytes": 1714
+          },
+          {
+            "path": "/api/confirm",
+            "at": 388.8,
+            "durationMs": 22.7,
+            "transferBytes": 1203,
+            "encodedBytes": 903,
+            "decodedBytes": 903
+          },
+          {
+            "path": "/api/queue",
+            "at": 412.4,
+            "durationMs": 21.5,
+            "transferBytes": 1469,
+            "encodedBytes": 1169,
+            "decodedBytes": 1169
+          },
+          {
+            "path": "/api/preview",
+            "at": 624.5,
+            "durationMs": 27.5,
+            "transferBytes": 1645,
+            "encodedBytes": 1345,
+            "decodedBytes": 1345
+          },
+          {
+            "path": "/api/preview",
+            "at": 1539.2,
+            "durationMs": 24.3,
+            "transferBytes": 3421,
+            "encodedBytes": 3121,
+            "decodedBytes": 3121
+          },
+          {
+            "path": "/api/preview",
+            "at": 1605.4,
+            "durationMs": 25.6,
+            "transferBytes": 1700,
+            "encodedBytes": 1400,
+            "decodedBytes": 1400
+          },
+          {
+            "path": "/api/confirm",
+            "at": 1675,
+            "durationMs": 26.4,
+            "transferBytes": 899,
+            "encodedBytes": 599,
+            "decodedBytes": 599
+          },
+          {
+            "path": "/api/queue",
+            "at": 1702.2,
+            "durationMs": 20.2,
+            "transferBytes": 1471,
+            "encodedBytes": 1171,
+            "decodedBytes": 1171
+          }
+        ],
+        "nextPageApi": [
+          {
+            "path": "/api/options",
+            "at": 61.3,
+            "durationMs": 19.4,
+            "transferBytes": 1543,
+            "encodedBytes": 1243,
+            "decodedBytes": 1243
+          },
+          {
+            "path": "/api/queue",
+            "at": 81.7,
+            "durationMs": 20.7,
+            "transferBytes": 1469,
+            "encodedBytes": 1169,
+            "decodedBytes": 1169
+          },
+          {
+            "path": "/api/queue",
+            "at": 188.2,
+            "durationMs": 17.8,
+            "transferBytes": 851,
+            "encodedBytes": 551,
+            "decodedBytes": 551
+          },
+          {
+            "path": "/api/custody",
+            "at": 258.5,
+            "durationMs": 18,
+            "transferBytes": 462,
+            "encodedBytes": 162,
+            "decodedBytes": 162
+          },
+          {
+            "path": "/api/custody/handoff-1",
+            "at": 323.2,
+            "durationMs": 23.1,
+            "transferBytes": 1186,
+            "encodedBytes": 886,
+            "decodedBytes": 886
+          },
+          {
+            "path": "/api/shifts",
+            "at": 456.2,
+            "durationMs": 22.5,
+            "transferBytes": 1205,
+            "encodedBytes": 905,
+            "decodedBytes": 905
+          },
+          {
+            "path": "/api/preview",
+            "at": 640.2,
+            "durationMs": 21.5,
+            "transferBytes": 1700,
+            "encodedBytes": 1400,
+            "decodedBytes": 1400
+          },
+          {
+            "path": "/api/confirm",
+            "at": 687.1,
+            "durationMs": 21.8,
+            "transferBytes": 899,
+            "encodedBytes": 599,
+            "decodedBytes": 599
+          },
+          {
+            "path": "/api/queue",
+            "at": 709.6,
+            "durationMs": 22,
+            "transferBytes": 697,
+            "encodedBytes": 397,
+            "decodedBytes": 397
+          }
+        ],
+        "serverTraffic": [
+          {
+            "path": "/api/options",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1243
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1167
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1714
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 903
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1169
+          },
+          {
+            "path": "/api/custody/handoff-1.csv",
+            "method": "GET",
+            "status": 200,
+            "bytes": 563
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1345
+          },
+          {
+            "path": "/api/options",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1243
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1169
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 551
+          },
+          {
+            "path": "/api/custody",
+            "method": "GET",
+            "status": 200,
+            "bytes": 162
+          },
+          {
+            "path": "/api/custody/handoff-1",
+            "method": "GET",
+            "status": 200,
+            "bytes": 886
+          },
+          {
+            "path": "/api/custody/handoff-1.csv",
+            "method": "GET",
+            "status": 200,
+            "bytes": 563
+          },
+          {
+            "path": "/api/shifts",
+            "method": "POST",
+            "status": 200,
+            "bytes": 905
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1400
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 599
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 397
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 3121
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1400
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 599
+          },
+          {
+            "path": "/api/queue",
+            "method": "GET",
+            "status": 200,
+            "bytes": 1171
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1367
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 573
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 1385
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 201,
+            "bytes": 578
+          },
+          {
+            "path": "/api/custody/handoff-5.csv",
+            "method": "GET",
+            "status": 200,
+            "bytes": 480
+          },
+          {
+            "path": "/api/preview",
+            "method": "POST",
+            "status": 200,
+            "bytes": 3121
+          },
+          {
+            "path": "/api/confirm",
+            "method": "POST",
+            "status": 409,
+            "bytes": 3228
+          },
+          {
+            "path": "/api/custody",
+            "method": "GET",
+            "status": 200,
+            "bytes": 162
+          },
+          {
+            "path": "/api/custody",
+            "method": "GET",
+            "status": 200,
+            "bytes": 164
+          },
+          {
+            "path": "/api/custody",
+            "method": "GET",
+            "status": 200,
+            "bytes": 164
+          },
+          {
+            "path": "/api/balance",
+            "method": "GET",
+            "status": 200,
+            "bytes": 547
+          },
+          {
+            "path": "/api/shifts",
+            "method": "GET",
+            "status": 200,
+            "bytes": 794
+          }
+        ]
+      },
+      "marks": {
+        "original": {
+          "work-request": 1772.2999999970198,
+          "work-ready": 1772.7999999970198,
+          "preview-request": 1605,
+          "preview-ready": 1632.1000000014901,
+          "confirm-request": 1674.7999999970198,
+          "confirm-ready": 1722.8999999985099,
+          "records-request": null,
+          "log-data-ready": null
+        },
+        "next": {
+          "work-request": 554.3999999985099,
+          "work-ready": 556.1000000014901,
+          "preview-request": 639.7999999970198,
+          "preview-ready": 662.5,
+          "confirm-request": 686.7999999970198,
+          "confirm-ready": 732.1000000014901,
+          "records-request": 256.8999999985099,
+          "log-data-ready": 277
+        }
+      },
+      "pageErrors": {
+        "original": [],
+        "next": []
+      },
+      "result": {
+        "receipts": [
+          "handoff-1",
+          "handoff-2",
+          "handoff-3",
+          "handoff-4",
+          "handoff-5"
+        ],
+        "staleConfirmRejected": "DRAFT_CHANGED",
+        "crossTimezone": true
+      }
+    }
+  ]
+}

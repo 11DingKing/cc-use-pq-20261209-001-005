@@ -3,18 +3,21 @@ import {join} from 'node:path';
 import {assemble} from '../delivery/build.js';
 import {browser,exercise} from './workload.js';
 import {compare} from './compare.js';
+import {runShiftChecks} from './shifts.js';
 
 export async function verify(directory) {
   const manifests=[];
   const profiles=[];
   await mkdir(directory,{recursive:true});
   const chromium=await browser();
+  let shiftsReport;
   try {
     for (const mode of ['full','split']) {
       const output=join(directory,mode);
       manifests.push(await assemble(output,mode));
       for (const load of ['desktop','slow']) profiles.push(await exercise(chromium,output,load));
     }
+    shiftsReport=await runShiftChecks(chromium,directory);
   } finally {
     await chromium.close();
   }
@@ -29,5 +32,7 @@ export async function verify(directory) {
     row.load+' · '+row.rows+' 票 · 实际首屏 '+row.baselineBytes+' → '+row.splitBytes+' B · 拆包队列 '+
     row.queueMs.toFixed(1)+' ms · 交接确认 '+row.confirmMs.toFixed(1)+' ms · CLS '+row.firstLayoutShift.toFixed(3));
   console.log('重复竞争、双货件正式交接、出站凭证下载及重启恢复通过。证据 '+filename);
+  console.log('本地班段/业务日期接班临界对照通过（'+shiftsReport.reports.reduce((sum,run)=>sum+run.checks.length,0)+
+    ' 项验收，含原班/下一班行视图、历史下载与跨时区对账）。证据 '+join(directory,'shifts.json'));
   return result;
 }
